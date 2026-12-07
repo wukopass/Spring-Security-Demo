@@ -1,11 +1,14 @@
 # Spring-Security-Demo
 
-基于 Spring Boot 的 Spring Security 学习示例，包含 Web 安全配置、用户认证/授权及 Redis Session 等相关依赖。
+较完整的 Spring Security 自定义认证授权示例。
 
-## 构建
+## 功能
 
-```bash
-mvn clean package
-```
+SysUser/SysPermission 用户权限模型；SysRequestPath 与权限关联；数据库 UserDetailsService；WebSecurityConfig 安全链；验证码过滤器与 Provider；自定义认证成功/失败、未登录、拒绝访问、登出和 Session 过期处理；MyBatis Mapper；登录、注册、验证码等页面和控制器。
 
-启动前请检查应用配置中的数据库、Redis 和会话参数。该项目为历史示例，不建议直接用于生产环境。
+## 运行
+
+    mvn clean package
+    mvn spring-boot:run
+
+先配置 application.yml 中的数据库和 Redis。该工程用于学习，生产使用前需重新审计密码、验证码、Session 和异常策略。
